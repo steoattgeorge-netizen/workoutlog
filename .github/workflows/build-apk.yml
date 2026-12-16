@@ -24,6 +24,9 @@ jobs:
 
       - name: Pre-install Android SDK build-tools and platform
         run: |
+          sudo update-java-alternatives -s java-17-openjdk-amd64 || true
+          export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+          export PATH="$JAVA_HOME/bin:$PATH"
           export ANDROID_SDK_ROOT="$HOME/.buildozer/android/platform/android-sdk"
           mkdir -p "$ANDROID_SDK_ROOT/cmdline-tools"
           curl -sSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o cmdline-tools.zip
